@@ -31,6 +31,7 @@ module org.tquadrat.foundation.inifile
 
     //---* The exports *-------------------------------------------------------
     exports org.tquadrat.foundation.inifile;
+    exports org.tquadrat.foundation.inifile.resource to org.tquadrat.foundation.value;
 }
 
 /*

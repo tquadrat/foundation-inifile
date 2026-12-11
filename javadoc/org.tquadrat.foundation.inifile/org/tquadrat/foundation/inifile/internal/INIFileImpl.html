@@ -46,7 +46,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.inifile 0.25.16 API</p></div>      <p>Build: 2026-11-24T01:11:20.710788859Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.inifile 0.25.16 API</p></div>      <p>Build: 2026-12-11T19:44:32.914338613Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -112,12 +112,16 @@ loadScripts(document, 'script');</script>
 <li><a href="#createGroup(java.lang.String)" tabindex="0">createGroup(String)</a></li>
 <li><a href="#dumpContents()" tabindex="0">dumpContents()</a></li>
 <li><a href="#getValue(java.lang.String,java.lang.String)" tabindex="0">getValue(String, String)</a></li>
+<li><a href="#getValue(java.lang.String,java.lang.String,java.lang.String)" tabindex="0">getValue(String, String, String)</a></li>
 <li><a href="#getValue(java.lang.String,java.lang.String,org.tquadrat.foundation.lang.StringConverter)" tabindex="0">getValue(String, String, StringConverter)</a></li>
+<li><a href="#getValue(java.lang.String,java.lang.String,org.tquadrat.foundation.lang.StringConverter,T)" tabindex="0">getValue(String, String, StringConverter, T)</a></li>
 <li><a href="#hasGroup(java.lang.String)" tabindex="0">hasGroup(String)</a></li>
 <li><a href="#hasValue(java.lang.String,java.lang.String)" tabindex="0">hasValue(String, String)</a></li>
 <li><a href="#joinLines(java.lang.Iterable)" tabindex="0">joinLines(Iterable)</a></li>
 <li><a href="#listEntries()" tabindex="0">listEntries()</a></li>
+<li><a href="#listEntries(java.lang.String)" tabindex="0">listEntries(String)</a></li>
 <li><a href="#open(java.nio.file.Path)" tabindex="0">open(Path)</a></li>
+<li><a href="#open(java.io.InputStream)" tabindex="0">open(InputStream)</a></li>
 <li><a href="#parse()" tabindex="0">parse()</a></li>
 <li><a href="#parse(java.util.List)" tabindex="0">parse(List)</a></li>
 <li><a href="#refresh()" tabindex="0">refresh()</a></li>
@@ -144,23 +148,25 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>All Implemented Interfaces:</dt>
-<dd><code><a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile">INIFile</a></code></dd>
+<dd><code><a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile">INIFile</a>, <a href="../ReadOnlyINIFile.html" title="interface in org.tquadrat.foundation.inifile">ReadOnlyINIFile</a>, <a href="../resource/ResourceINIFile.html" title="interface in org.tquadrat.foundation.inifile.resource">ResourceINIFile</a></code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: INIFileImpl.java 1258 2026-06-04 18:33:06Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: INIFileImpl.java 1323 2026-12-06 23:50:18Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#INTERNAL" title="class or interface in org.apiguardian.api" class="external-link">INTERNAL</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.1.0")
-</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-77">INIFileImpl</a></span>
+</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-82">INIFileImpl</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
-implements <a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile">INIFile</a></span></div>
-<div class="block">The implementation for
-<a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile"><code>INIFile</code></a>.</div>
+implements <a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile">INIFile</a>, <a href="../resource/ResourceINIFile.html" title="interface in org.tquadrat.foundation.inifile.resource">ResourceINIFile</a></span></div>
+<div class="block"><p>The implementation for
+<a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile"><code>INIFile</code></a>
+and
+<a href="../resource/ResourceINIFile.html" title="interface in org.tquadrat.foundation.inifile.resource"><code>ResourceINIFile</code></a>.</p></div>
 <dl class="notes">
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: INIFileImpl.java 1258 2026-06-04 18:33:06Z tquadrat $</dd>
+<dd>$Id: INIFileImpl.java 1323 2026-12-06 23:50:18Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.1.0</dd>
 
@@ -191,8 +197,8 @@ implements <a href="../INIFile.html" title="interface in org.tquadrat.foundation
 <section class="nested-class-summary" id="nested-class-summary">
 <h2>Nested Class Summary</h2>
 <div class="inherited-list">
-<h3 id="nested-classes-inherited-from-class-org.tquadrat.foundation.inifile.INIFile">Nested classes/interfaces inherited from interface&nbsp;<a href="../INIFile.html#nested-class-summary" title="interface in org.tquadrat.foundation.inifile">INIFile</a></h3>
-<code><a href="../INIFile.Entry.html" title="class in org.tquadrat.foundation.inifile">INIFile.Entry</a></code></div>
+<h3 id="nested-classes-inherited-from-class-org.tquadrat.foundation.inifile.ReadOnlyINIFile">Nested classes/interfaces inherited from interface&nbsp;<a href="../ReadOnlyINIFile.html#nested-class-summary" title="interface in org.tquadrat.foundation.inifile">ReadOnlyINIFile</a></h3>
+<code><a href="../ReadOnlyINIFile.Entry.html" title="class in org.tquadrat.foundation.inifile">ReadOnlyINIFile.Entry</a></code></div>
 </section>
 </li>
 <!-- =========== FIELD SUMMARY =========== -->
@@ -207,12 +213,14 @@ implements <a href="../INIFile.html" title="interface in org.tquadrat.foundation
 <div class="col-first even-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#LAST_UPDATED_FORMAT" class="member-name-link">LAST_UPDATED_FORMAT</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The format String that is used for the last updated comment.</div>
+<div class="block">The format String that is used for the last updated
+comment.</div>
 </div>
 <div class="col-first odd-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/regex/Pattern.html" title="class or interface in java.util.regex" class="external-link">Pattern</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#LAST_UPDATED_PATTERN" class="member-name-link">LAST_UPDATED_PATTERN</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The pattern that is used for the last updated comment.</div>
+<div class="block">The pattern that is used for the last updated
+comment.</div>
 </div>
 <div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a></code></div>
 <div class="col-second even-row-color"><code><a href="#m_Clock" class="member-name-link">m_Clock</a></code></div>
@@ -227,7 +235,8 @@ implements <a href="../INIFile.html" title="interface in org.tquadrat.foundation
 <div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a></code></div>
 <div class="col-second even-row-color"><code><a href="#m_File" class="member-name-link">m_File</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The reference to file that is used to persist the contents.</div>
+<div class="block">The reference to file that is used to persist the
+contents.</div>
 </div>
 <div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="Group.html" title="class in org.tquadrat.foundation.inifile.internal">Group</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#m_Groups" class="member-name-link">m_Groups</a></code></div>
@@ -241,8 +250,8 @@ implements <a href="../INIFile.html" title="interface in org.tquadrat.foundation
 </div>
 </div>
 <div class="inherited-list">
-<h3 id="fields-inherited-from-class-org.tquadrat.foundation.inifile.INIFile">Fields inherited from interface&nbsp;<a href="../INIFile.html#field-summary" title="interface in org.tquadrat.foundation.inifile">INIFile</a></h3>
-<code><a href="../INIFile.html#LINE_LENGTH">LINE_LENGTH</a></code></div>
+<h3 id="fields-inherited-from-class-org.tquadrat.foundation.inifile.ReadOnlyINIFile">Fields inherited from interface&nbsp;<a href="../ReadOnlyINIFile.html#field-summary" title="interface in org.tquadrat.foundation.inifile">ReadOnlyINIFile</a></h3>
+<code><a href="../ReadOnlyINIFile.html#LINE_LENGTH">LINE_LENGTH</a></code></div>
 </section>
 </li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
@@ -250,11 +259,9 @@ implements <a href="../INIFile.html" title="interface in org.tquadrat.foundation
 <section class="constructor-summary" id="constructor-summary">
 <h2>Constructor Summary</h2>
 <div class="caption"><span>Constructors</span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier</div>
-<div class="table-header col-second">Constructor</div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>private </code></div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.nio.file.Path)" class="member-name-link">INIFileImpl</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates a new instance of <code>INIFileImpl</code>.</div>
@@ -296,10 +303,10 @@ the given group and key.</div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#breakString(java.lang.String)" class="member-name-link">breakString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;s)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Breaks the given String into chunks of
-<a href="../INIFile.html#LINE_LENGTH">75</a>
+<a href="../ReadOnlyINIFile.html#LINE_LENGTH">75</a>
 characters.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile">INIFile</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="INIFileImpl.html" title="class in org.tquadrat.foundation.inifile.internal">INIFileImpl</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#create(java.nio.file.Path)" class="member-name-link">create</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Creates an empty INI file.</div>
@@ -320,14 +327,33 @@ for the given name.</div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getValue(java.lang.String,java.lang.String)" class="member-name-link">getValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Retrieves the value for the given key from the given group.</div>
+<div class="block">Retrieves the value for the given key from the given
+group.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final &lt;T&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;T&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getValue(java.lang.String,java.lang.String,org.tquadrat.foundation.lang.StringConverter)" class="member-name-link">getValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getValue(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">getValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;defaultValue)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Retrieves the value for the given key from the given
+group.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final &lt;T&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;T&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getValue(java.lang.String,java.lang.String,org.tquadrat.foundation.lang.StringConverter)" class="member-name-link">getValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/StringConverter.html" title="class or interface in org.tquadrat.foundation.lang" class="external-link">StringConverter</a>&lt;? extends T&gt;&nbsp;stringConverter)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Retrieves the value for the given key from the given
+group.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final &lt;T&gt;&nbsp;T</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getValue(java.lang.String,java.lang.String,org.tquadrat.foundation.lang.StringConverter,T)" class="member-name-link">getValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/StringConverter.html" title="class or interface in org.tquadrat.foundation.lang" class="external-link">StringConverter</a>&lt;T&gt;&nbsp;stringConverter,
+ T&nbsp;defaultValue)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Retrieves the value for the given key from the given group.</div>
+<div class="block">Retrieves the value for the given key from the given
+group.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasGroup(java.lang.String)" class="member-name-link">hasGroup</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group)</code></div>
@@ -345,18 +371,31 @@ given key.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#joinLines(java.lang.Iterable)" class="member-name-link">joinLines</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Iterable.html" title="class or interface in java.lang" class="external-link">Iterable</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;lines)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Join all lines that end with a backslash with the next line on the
-list.</div>
+<div class="block">Join all lines that end with a backslash with the next
+line on the list.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a><wbr>&lt;<a href="../INIFile.Entry.html" title="class in org.tquadrat.foundation.inifile">INIFile.Entry</a>&gt;</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a><wbr>&lt;<a href="../ReadOnlyINIFile.Entry.html" title="class in org.tquadrat.foundation.inifile">ReadOnlyINIFile.Entry</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#listEntries()" class="member-name-link">listEntries</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns all entries of the INI file.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile">INIFile</a></code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a><wbr>&lt;<a href="../ReadOnlyINIFile.Entry.html" title="class in org.tquadrat.foundation.inifile">ReadOnlyINIFile.Entry</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#listEntries(java.lang.String)" class="member-name-link">listEntries</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns all entries of the INI file that are in the given
+group.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../resource/ResourceINIFile.html" title="interface in org.tquadrat.foundation.inifile.resource">ResourceINIFile</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#open(java.io.InputStream)" class="member-name-link">open</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/InputStream.html" title="class or interface in java.io" class="external-link">InputStream</a>&nbsp;inputStream)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Reads the contents of an INI file from the given
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/InputStream.html" title="class or interface in java.io" class="external-link"><code>InputStream</code></a>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="INIFileImpl.html" title="class in org.tquadrat.foundation.inifile.internal">INIFileImpl</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#open(java.nio.file.Path)" class="member-name-link">open</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Opens the given INI file and reads its contents.</div>
+<div class="block">Opens the given INI file and reads its contents. If the
+file does not exist yet, a new, empty file will be created.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private final void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#parse()" class="member-name-link">parse</a>()</code></div>
@@ -376,10 +415,9 @@ list.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#save()" class="member-name-link">save</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Saves the contents of the INI file to the file that was provided to
-<a href="#create(java.nio.file.Path)"><code>create(Path)</code></a>
-or
-<a href="#open(java.nio.file.Path)"><code>open(Path)</code></a>.</div>
+<div class="block">Saves the contents of the INI file to the file that was
+provided to
+<a href="#create(java.nio.file.Path)"><code>create(Path)</code></a></div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setClock(java.time.Clock)" class="member-name-link">setClock</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;clock)</code></div>
@@ -411,7 +449,8 @@ the given group and key.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Stores the given value with the given key to the given group.</div>
+<div class="block">Stores the given value with the given key to the given
+group.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#splitComment(java.lang.CharSequence)" class="member-name-link">splitComment</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;comment)</code></div>
@@ -429,7 +468,7 @@ the given group and key.</div>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.tquadrat.foundation.inifile.INIFile">Methods inherited from interface&nbsp;<a href="../INIFile.html#method-summary" title="interface in org.tquadrat.foundation.inifile">INIFile</a></h3>
-<code><a href="../INIFile.html#getValue(java.lang.String,java.lang.String,java.lang.String)" title="getValue(String, String, String)">getValue</a>, <a href="../INIFile.html#getValue(java.lang.String,java.lang.String,org.tquadrat.foundation.lang.StringConverter,T)" title="getValue(String, String, StringConverter, T)">getValue</a>, <a href="../INIFile.html#loadEntries(java.util.Collection)" title="loadEntries(Collection)">loadEntries</a>, <a href="../INIFile.html#loadEntries(org.tquadrat.foundation.inifile.INIFile.Entry...)" title="loadEntries(INIFile.Entry...)">loadEntries</a>, <a href="../INIFile.html#setValue(java.lang.String,java.lang.String,S,org.tquadrat.foundation.lang.StringConverter)" title="setValue(String, String, S, StringConverter)">setValue</a></code></div>
+<code><a href="../INIFile.html#loadEntries(java.util.Collection)" title="loadEntries(Collection)">loadEntries</a>, <a href="../INIFile.html#loadEntries(org.tquadrat.foundation.inifile.ReadOnlyINIFile.Entry...)" title="loadEntries(ReadOnlyINIFile.Entry...)">loadEntries</a>, <a href="../INIFile.html#setValue(java.lang.String,java.lang.String,S,org.tquadrat.foundation.lang.StringConverter)" title="setValue(String, String, S, StringConverter)">setValue</a></code></div>
 </section>
 </li>
 </ul>
@@ -445,10 +484,10 @@ the given group and key.</div>
 <section class="detail" id="m_Clock">
 <h3>m_Clock</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-89">m_Clock</a></span></div>
-<div class="block">The clock that is used to determine the last update. This is changed
-only for testing purposes, the default is
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Clock.html#systemDefaultZone()" title="class or interface in java.time" class="external-link"><code>Clock.systemDefaultZone()</code></a>.</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-94">m_Clock</a></span></div>
+<div class="block"><p>The clock that is used to determine the last update. This
+is changed only for testing purposes, the default is
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Clock.html#systemDefaultZone()" title="class or interface in java.time" class="external-link"><code>Clock.systemDefaultZone()</code></a>.</p></div>
 </div>
 </section>
 </li>
@@ -456,8 +495,8 @@ only for testing purposes, the default is
 <section class="detail" id="m_Comment">
 <h3>m_Comment</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/StringBuilder.html" title="class or interface in java.lang" class="external-link">StringBuilder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-94">m_Comment</a></span></div>
-<div class="block">The comment for this file.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/StringBuilder.html" title="class or interface in java.lang" class="external-link">StringBuilder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-99">m_Comment</a></span></div>
+<div class="block"><p>The comment for this file.</p></div>
 </div>
 </section>
 </li>
@@ -465,8 +504,9 @@ only for testing purposes, the default is
 <section class="detail" id="m_File">
 <h3>m_File</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-100">m_File</a></span></div>
-<div class="block">The reference to file that is used to persist the contents.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-106">m_File</a></span></div>
+<div class="block"><p>The reference to file that is used to persist the
+contents.</p></div>
 </div>
 </section>
 </li>
@@ -474,8 +514,8 @@ only for testing purposes, the default is
 <section class="detail" id="m_Groups">
 <h3>m_Groups</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="Group.html" title="class in org.tquadrat.foundation.inifile.internal">Group</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-105">m_Groups</a></span></div>
-<div class="block">The groups.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="Group.html" title="class in org.tquadrat.foundation.inifile.internal">Group</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-111">m_Groups</a></span></div>
+<div class="block"><p>The groups.</p></div>
 </div>
 </section>
 </li>
@@ -483,8 +523,8 @@ only for testing purposes, the default is
 <section class="detail" id="m_LastUpdated">
 <h3>m_LastUpdated</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-110">m_LastUpdated</a></span></div>
-<div class="block">The time when the file was last updated.</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-116">m_LastUpdated</a></span></div>
+<div class="block"><p>The time when the file was last updated.</p></div>
 </div>
 </section>
 </li>
@@ -492,8 +532,9 @@ only for testing purposes, the default is
 <section class="detail" id="LAST_UPDATED_FORMAT">
 <h3>LAST_UPDATED_FORMAT</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-118">LAST_UPDATED_FORMAT</a></span></div>
-<div class="block">The format String that is used for the last updated comment.</div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-125">LAST_UPDATED_FORMAT</a></span></div>
+<div class="block"><p>The format String that is used for the last updated
+comment.</p></div>
 </div>
 </section>
 </li>
@@ -501,8 +542,9 @@ only for testing purposes, the default is
 <section class="detail" id="LAST_UPDATED_PATTERN">
 <h3>LAST_UPDATED_PATTERN</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/regex/Pattern.html" title="class or interface in java.util.regex" class="external-link">Pattern</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-123">LAST_UPDATED_PATTERN</a></span></div>
-<div class="block">The pattern that is used for the last updated comment.</div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/regex/Pattern.html" title="class or interface in java.util.regex" class="external-link">Pattern</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-131">LAST_UPDATED_PATTERN</a></span></div>
+<div class="block"><p>The pattern that is used for the last updated
+comment.</p></div>
 </div>
 </section>
 </li>
@@ -518,7 +560,7 @@ only for testing purposes, the default is
 <section class="detail" id="&lt;init&gt;(java.nio.file.Path)">
 <h3>INIFileImpl</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-154">INIFileImpl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-162">INIFileImpl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</span></div>
 <div class="block"><p>Creates a new instance of <code>INIFileImpl</code>.</p>
 <p>The constructor does not check whether the <i>file</i> argument is
 <code>null</code>; this has to be done by the factory methods
@@ -545,7 +587,7 @@ and
 <section class="detail" id="addComment(java.lang.String)">
 <h3>addComment</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-166">addComment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;comment)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-174">addComment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;comment)</span></div>
 <div class="block"><p>Adds the given comment to the INI file.</p>
 <p>The new comment will be appended to an already existing one.</p></div>
 <dl class="notes">
@@ -561,7 +603,7 @@ and
 <section class="detail" id="addComment(java.lang.String,java.lang.String)">
 <h3>addComment</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-175">addComment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-183">addComment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;comment)</span></div>
 <div class="block"><p>Adds the given comment to the given group.</p>
 <p>The new comment will be appended to an already existing one.</p></div>
@@ -579,7 +621,7 @@ and
 <section class="detail" id="addComment(java.lang.String,java.lang.String,java.lang.String)">
 <h3>addComment</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-189">addComment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-197">addComment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;comment)</span></div>
 <div class="block"><p>Adds the given comment to the value that is identified by
@@ -600,9 +642,9 @@ the given group and key.</p>
 <section class="detail" id="breakString(java.lang.String)">
 <h3>breakString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-210">breakString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;s)</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-218">breakString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;s)</span></div>
 <div class="block"><p>Breaks the given String into chunks of
-<a href="../INIFile.html#LINE_LENGTH">75</a>
+<a href="../ReadOnlyINIFile.html#LINE_LENGTH">75</a>
 characters. All but the last chunk will end with a backslash
 (&quot;\&quot;).</p></div>
 <dl class="notes">
@@ -618,8 +660,8 @@ characters. All but the last chunk will end with a backslash
 <section class="detail" id="create(java.nio.file.Path)">
 <h3>create</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile">INIFile</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-237">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</span>
-                            throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="INIFileImpl.html" title="class in org.tquadrat.foundation.inifile.internal">INIFileImpl</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-245">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</span>
+                                throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block"><p>Creates an empty INI file. If the file already exists, it
 will be overwritten without notice.</p>
 <p>The given file is used to store the value on a call to
@@ -639,10 +681,10 @@ will be overwritten without notice.</p>
 <section class="detail" id="createGroup(java.lang.String)">
 <h3>createGroup</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="Group.html" title="class in org.tquadrat.foundation.inifile.internal">Group</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-254">createGroup</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group)</span></div>
-<div class="block">Creates a new instance of
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="Group.html" title="class in org.tquadrat.foundation.inifile.internal">Group</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-262">createGroup</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group)</span></div>
+<div class="block"><p>Creates a new instance of
 <a href="Group.html" title="class in org.tquadrat.foundation.inifile.internal"><code>Group</code></a>
-for the given name.</div>
+for the given name.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>group</code> - The name of the group.</dd>
@@ -656,8 +698,8 @@ for the given name.</div>
 <section class="detail" id="dumpContents()">
 <h3>dumpContents</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-267">dumpContents</a></span>()</div>
-<div class="block">Dumps the contents to a String.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-275">dumpContents</a></span>()</div>
+<div class="block"><p>Dumps the contents to a String.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The contents in a String.</dd>
@@ -669,12 +711,13 @@ for the given name.</div>
 <section class="detail" id="getValue(java.lang.String,java.lang.String)">
 <h3>getValue</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-288">getValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-296">getValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</span></div>
-<div class="block">Retrieves the value for the given key from the given group.</div>
+<div class="block"><p>Retrieves the value for the given key from the given
+group.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
-<dd><code><a href="../INIFile.html#getValue(java.lang.String,java.lang.String)">getValue</a></code>&nbsp;in interface&nbsp;<code><a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile">INIFile</a></code></dd>
+<dd><code><a href="../ReadOnlyINIFile.html#getValue(java.lang.String,java.lang.String)">getValue</a></code>&nbsp;in interface&nbsp;<code><a href="../ReadOnlyINIFile.html" title="interface in org.tquadrat.foundation.inifile">ReadOnlyINIFile</a></code></dd>
 <dt>Parameters:</dt>
 <dd><code>group</code> - The group.</dd>
 <dd><code>key</code> - The key for the value.</dd>
@@ -687,16 +730,40 @@ for the given name.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="getValue(java.lang.String,java.lang.String,java.lang.String)">
+<h3>getValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-314">getValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;defaultValue)</span></div>
+<div class="block"><p>Retrieves the value for the given key from the given
+group.</p></div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="../ReadOnlyINIFile.html#getValue(java.lang.String,java.lang.String,java.lang.String)">getValue</a></code>&nbsp;in interface&nbsp;<code><a href="../ReadOnlyINIFile.html" title="interface in org.tquadrat.foundation.inifile">ReadOnlyINIFile</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>group</code> - The group.</dd>
+<dd><code>key</code> - The key for the value.</dd>
+<dd><code>defaultValue</code> - The value that will be returned if no other
+    value could be found; can be <code>null</code>.</dd>
+<dt>Returns:</dt>
+<dd>The value.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getValue(java.lang.String,java.lang.String,org.tquadrat.foundation.lang.StringConverter)">
 <h3>getValue</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-306">getValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-326">getValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/StringConverter.html" title="class or interface in org.tquadrat.foundation.lang" class="external-link">StringConverter</a>&lt;? extends T&gt;&nbsp;stringConverter)</span></div>
-<div class="block">Retrieves the value for the given key from the given group.</div>
+<div class="block"><p>Retrieves the value for the given key from the given
+group.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
-<dd><code><a href="../INIFile.html#getValue(java.lang.String,java.lang.String,org.tquadrat.foundation.lang.StringConverter)">getValue</a></code>&nbsp;in interface&nbsp;<code><a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile">INIFile</a></code></dd>
+<dd><code><a href="../ReadOnlyINIFile.html#getValue(java.lang.String,java.lang.String,org.tquadrat.foundation.lang.StringConverter)">getValue</a></code>&nbsp;in interface&nbsp;<code><a href="../ReadOnlyINIFile.html" title="interface in org.tquadrat.foundation.inifile">ReadOnlyINIFile</a></code></dd>
 <dt>Type Parameters:</dt>
 <dd><span id="getValue(java.lang.String,java.lang.String,org.tquadrat.foundation.lang.StringConverter)-type-param-T"><code>T</code> - The target type.</span></dd>
 <dt>Parameters:</dt>
@@ -714,17 +781,46 @@ for the given name.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="getValue(java.lang.String,java.lang.String,org.tquadrat.foundation.lang.StringConverter,T)">
+<h3 id="getValue(java.lang.String,java.lang.String,org.tquadrat.foundation.lang.StringConverter,java.lang.Object)">getValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-340">getValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/StringConverter.html" title="class or interface in org.tquadrat.foundation.lang" class="external-link">StringConverter</a>&lt;T&gt;&nbsp;stringConverter,
+ T&nbsp;defaultValue)</span></div>
+<div class="block"><p>Retrieves the value for the given key from the given
+group.</p></div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="../ReadOnlyINIFile.html#getValue(java.lang.String,java.lang.String,org.tquadrat.foundation.lang.StringConverter,T)">getValue</a></code>&nbsp;in interface&nbsp;<code><a href="../ReadOnlyINIFile.html" title="interface in org.tquadrat.foundation.inifile">ReadOnlyINIFile</a></code></dd>
+<dt>Type Parameters:</dt>
+<dd><span id="getValue(java.lang.String,java.lang.String,org.tquadrat.foundation.lang.StringConverter,T)-type-param-T"><code>T</code> - The target type.</span></dd>
+<dt>Parameters:</dt>
+<dd><code>group</code> - The group.</dd>
+<dd><code>key</code> - The key for the value.</dd>
+<dd><code>stringConverter</code> - The implementation of
+    <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/StringConverter.html" title="class or interface in org.tquadrat.foundation.lang" class="external-link"><code>StringConverter</code></a>
+    that is used to convert the stored value into the target type.</dd>
+<dd><code>defaultValue</code> - The value that will be returned if no other
+    value could be found; can be <code>null</code>.</dd>
+<dt>Returns:</dt>
+<dd>The value.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="hasGroup(java.lang.String)">
 <h3>hasGroup</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-320">hasGroup</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-352">hasGroup</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group)</span></div>
 <div class="block"><p>Checks whether the INI file contains a group with the
 given name.</p>
 <p>This method will not throw an exception for an invalid group name;
 instead it returns <code>false</code>.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
-<dd><code><a href="../INIFile.html#hasGroup(java.lang.String)">hasGroup</a></code>&nbsp;in interface&nbsp;<code><a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile">INIFile</a></code></dd>
+<dd><code><a href="../ReadOnlyINIFile.html#hasGroup(java.lang.String)">hasGroup</a></code>&nbsp;in interface&nbsp;<code><a href="../ReadOnlyINIFile.html" title="interface in org.tquadrat.foundation.inifile">ReadOnlyINIFile</a></code></dd>
 <dt>Parameters:</dt>
 <dd><code>group</code> - The group.</dd>
 <dt>Returns:</dt>
@@ -738,7 +834,7 @@ instead it returns <code>false</code>.</p></div>
 <section class="detail" id="hasValue(java.lang.String,java.lang.String)">
 <h3>hasValue</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-329">hasValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-361">hasValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</span></div>
 <div class="block"><p>Checks whether the INI file contains an entry with the
 given key.</p>
@@ -746,7 +842,7 @@ given key.</p>
 an invalid key; instead it returns <code>false</code>.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
-<dd><code><a href="../INIFile.html#hasValue(java.lang.String,java.lang.String)">hasValue</a></code>&nbsp;in interface&nbsp;<code><a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile">INIFile</a></code></dd>
+<dd><code><a href="../ReadOnlyINIFile.html#hasValue(java.lang.String,java.lang.String)">hasValue</a></code>&nbsp;in interface&nbsp;<code><a href="../ReadOnlyINIFile.html" title="interface in org.tquadrat.foundation.inifile">ReadOnlyINIFile</a></code></dd>
 <dt>Parameters:</dt>
 <dd><code>group</code> - The group.</dd>
 <dd><code>key</code> - The key.</dd>
@@ -761,9 +857,9 @@ an invalid key; instead it returns <code>false</code>.</p></div>
 <section class="detail" id="joinLines(java.lang.Iterable)">
 <h3>joinLines</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-349">joinLines</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Iterable.html" title="class or interface in java.lang" class="external-link">Iterable</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;lines)</span></div>
-<div class="block">Join all lines that end with a backslash with the next line on the
-list.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-381">joinLines</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Iterable.html" title="class or interface in java.lang" class="external-link">Iterable</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;lines)</span></div>
+<div class="block"><p>Join all lines that end with a backslash with the next
+line on the list.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>lines</code> - The input lines.</dd>
@@ -777,11 +873,29 @@ list.</div>
 <section class="detail" id="listEntries()">
 <h3>listEntries</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="../INIFile.Entry.html" title="class in org.tquadrat.foundation.inifile">INIFile.Entry</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-381">listEntries</a></span>()</div>
-<div class="block">Returns all entries of the INI file.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="../ReadOnlyINIFile.Entry.html" title="class in org.tquadrat.foundation.inifile">ReadOnlyINIFile.Entry</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-413">listEntries</a></span>()</div>
+<div class="block"><p>Returns all entries of the INI file.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
-<dd><code><a href="../INIFile.html#listEntries()">listEntries</a></code>&nbsp;in interface&nbsp;<code><a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile">INIFile</a></code></dd>
+<dd><code><a href="../ReadOnlyINIFile.html#listEntries()">listEntries</a></code>&nbsp;in interface&nbsp;<code><a href="../ReadOnlyINIFile.html" title="interface in org.tquadrat.foundation.inifile">ReadOnlyINIFile</a></code></dd>
+<dt>Returns:</dt>
+<dd>The entries.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="listEntries(java.lang.String)">
+<h3>listEntries</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="../ReadOnlyINIFile.Entry.html" title="class in org.tquadrat.foundation.inifile">ReadOnlyINIFile.Entry</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-435">listEntries</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group)</span></div>
+<div class="block"><p>Returns all entries of the INI file that are in the given
+group.</p></div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="../ReadOnlyINIFile.html#listEntries(java.lang.String)">listEntries</a></code>&nbsp;in interface&nbsp;<code><a href="../ReadOnlyINIFile.html" title="interface in org.tquadrat.foundation.inifile">ReadOnlyINIFile</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>group</code> - The group.</dd>
 <dt>Returns:</dt>
 <dd>The entries.</dd>
 </dl>
@@ -792,10 +906,10 @@ list.</div>
 <section class="detail" id="open(java.nio.file.Path)">
 <h3>open</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile">INIFile</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-408">open</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</span>
-                          throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
-<div class="block">Opens the given INI file and reads its contents. If the file does not
-exist yet, a new, empty file will be created.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="INIFileImpl.html" title="class in org.tquadrat.foundation.inifile.internal">INIFileImpl</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-463">open</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</span>
+                              throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<div class="block"><p>Opens the given INI file and reads its contents. If the
+file does not exist yet, a new, empty file will be created.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>file</code> - The file.</dd>
@@ -808,12 +922,31 @@ exist yet, a new, empty file will be created.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="open(java.io.InputStream)">
+<h3>open</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../resource/ResourceINIFile.html" title="interface in org.tquadrat.foundation.inifile.resource">ResourceINIFile</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-480">open</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/InputStream.html" title="class or interface in java.io" class="external-link">InputStream</a>&nbsp;inputStream)</span>
+                            throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<div class="block"><p>Reads the contents of an INI file from the given
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/InputStream.html" title="class or interface in java.io" class="external-link"><code>InputStream</code></a>.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>inputStream</code> - The input stream.</dd>
+<dt>Returns:</dt>
+<dd>The new instance of <code>INIFileImpl</code>.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - A problem occurred when reading the input stream.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="parse()">
 <h3>parse</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-422">parse</a></span>()
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-497">parse</a></span>()
                   throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
-<div class="block">Loads the content from the file into memory.</div>
+<div class="block"><p>Loads the content from the file into memory.</p></div>
 <dl class="notes">
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - A problem occurred when reading the file.</dd>
@@ -825,9 +958,9 @@ exist yet, a new, empty file will be created.</div>
 <section class="detail" id="parse(java.util.List)">
 <h3>parse</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-438">parse</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;lines)</span>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-513">parse</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;lines)</span>
                  throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
-<div class="block">Parses the given lines to the INI file contents.</div>
+<div class="block"><p>Parses the given lines to the INI file contents.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>lines</code> - The joined lines; the list does not contain any
@@ -842,9 +975,9 @@ exist yet, a new, empty file will be created.</div>
 <section class="detail" id="refresh()">
 <h3>refresh</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-506">refresh</a></span>()
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-581">refresh</a></span>()
                    throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
-<div class="block">Re-reads the values.</div>
+<div class="block"><p>Re-reads the values.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../INIFile.html#refresh()">refresh</a></code>&nbsp;in interface&nbsp;<code><a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile">INIFile</a></code></dd>
@@ -858,10 +991,11 @@ exist yet, a new, empty file will be created.</div>
 <section class="detail" id="save()">
 <h3>save</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-518">save</a></span>()
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-594">save</a></span>()
                 throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
-<div class="block">Saves the contents of the INI file to the file that was provided to
-<a href="#create(java.nio.file.Path)"><code>create(Path)</code></a>
+<div class="block"><p>Saves the contents of the INI file to the file that was
+provided to
+<a href="#create(java.nio.file.Path)"><code>create(Path)</code></a></p>
 or
 <a href="#open(java.nio.file.Path)"><code>open(Path)</code></a>.</div>
 <dl class="notes">
@@ -878,7 +1012,7 @@ or
 <section class="detail" id="setClock(java.time.Clock)">
 <h3>setClock</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-537">setClock</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;clock)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-613">setClock</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;clock)</span></div>
 <div class="block"><p>Sets the clock that is used to determine the last
 update.</p>
 <p>This is used only for testing purposes.</p></div>
@@ -895,7 +1029,7 @@ update.</p>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.4.3")
-</span><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-549">setComment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;comment)</span></div>
+</span><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-625">setComment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;comment)</span></div>
 <div class="block"><p>Sets the given comment to the INI file.</p>
 <p>The new comment will replace any already existing comment.</p></div>
 <dl class="notes">
@@ -915,7 +1049,7 @@ update.</p>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.4.3")
-</span><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-562">setComment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
+</span><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-638">setComment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;comment)</span></div>
 <div class="block"><p>Sets the given comment to the given group.</p>
 <p>The new comment will replace any already existing comment.</p></div>
@@ -937,7 +1071,7 @@ update.</p>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.4.3")
-</span><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-575">setComment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
+</span><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-651">setComment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;comment)</span></div>
 <div class="block"><p>Sets the given comment to the value that is identified by
@@ -960,10 +1094,11 @@ the given group and key.</p>
 <section class="detail" id="setValue(java.lang.String,java.lang.String,java.lang.String)">
 <h3>setValue</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-586">setValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-662">setValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
-<div class="block">Stores the given value with the given key to the given group.</div>
+<div class="block"><p>Stores the given value with the given key to the given
+group.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../INIFile.html#setValue(java.lang.String,java.lang.String,java.lang.String)">setValue</a></code>&nbsp;in interface&nbsp;<code><a href="../INIFile.html" title="interface in org.tquadrat.foundation.inifile">INIFile</a></code></dd>
@@ -979,8 +1114,8 @@ the given group and key.</p>
 <section class="detail" id="splitComment(java.lang.CharSequence)">
 <h3>splitComment</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-599">splitComment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;comment)</span></div>
-<div class="block">Splits a comment to the proper line length.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-675">splitComment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;comment)</span></div>
+<div class="block"><p>Splits a comment to the proper line length.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>comment</code> - The comment to split.</dd>
@@ -994,7 +1129,7 @@ the given group and key.</p>
 <section class="detail" id="toString()">
 <h3>toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-618">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.inifile/org/tquadrat/foundation/inifile/internal/INIFileImpl.html#line-694">toString</a></span>()</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></dd>

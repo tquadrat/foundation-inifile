@@ -1,3 +1,4 @@
 module:org.tquadrat.foundation.inifile
 org.tquadrat.foundation.inifile
 org.tquadrat.foundation.inifile.internal
+org.tquadrat.foundation.inifile.resource

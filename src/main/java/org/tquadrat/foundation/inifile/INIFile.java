@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2024 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,18 +17,12 @@
 
 package org.tquadrat.foundation.inifile;
 
-import static java.lang.Integer.signum;
-import static java.lang.String.format;
 import static org.apiguardian.api.API.Status.STABLE;
-import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
-import static org.tquadrat.foundation.lang.Objects.mapFromNull;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
 
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Collection;
-import java.util.Optional;
-import java.util.function.Supplier;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -36,95 +30,23 @@ import org.tquadrat.foundation.inifile.internal.INIFileImpl;
 import org.tquadrat.foundation.lang.StringConverter;
 
 /**
- *  The API for the access to Windows-style configuration files.
+ *  <p>{@summary The API for the access to Windows-style configuration
+ *  files.}</p>
  *
  *  @note   Changes will not be persisted automatically!
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: INIFile.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: INIFile.java 1321 2026-12-06 16:47:36Z tquadrat $
  *
  *  @UMLGraph.link
  *  @since 0.1.0
  */
-@SuppressWarnings( "ClassWithTooManyMethods" )
-@ClassVersion( sourceVersion = "$Id: INIFile.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@SuppressWarnings( {"ClassWithTooManyMethods", "ClassNamePrefixedWithPackageName", "NewClassNamingConvention"} )
+@ClassVersion( sourceVersion = "$Id: INIFile.java 1321 2026-12-06 16:47:36Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
-public sealed interface INIFile
+public sealed interface INIFile extends ReadOnlyINIFile
     permits org.tquadrat.foundation.inifile.internal.INIFileImpl
 {
-        /*---------------*\
-    ====** Inner Classes **====================================================
-        \*---------------*/
-    /**
-     *  An entry for the INI file.
-     *
-     *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: INIFile.java 1258 2026-06-04 18:33:06Z tquadrat $
-     *
-     *  @param  group   The group for the entry.
-     *  @param  key The key for the entry.
-     *  @param  value   The entry's value.
-     *
-     *  @UMLGraph.link
-     *  @since 0.1.0
-     */
-    @SuppressWarnings( {"InnerClassOfInterface", "NewClassNamingConvention"} )
-    public record Entry( String group, String key, String value ) implements Comparable<Entry>
-    {
-            /*---------*\
-        ====** Methods **======================================================
-            \*---------*/
-        /**
-         *  {@inheritDoc}
-         *
-         *  @since 0.4.2
-         */
-        @Override
-        @API( status = STABLE, since = "0.4.2" )
-        public int compareTo( final Entry o )
-        {
-            final Supplier<String> emptyString = () -> EMPTY_STRING;
-            var retValue = signum( mapFromNull( group, emptyString ).compareTo( mapFromNull( o.group, emptyString ) ) );
-            if( retValue == 0 ) retValue = signum( mapFromNull( key, emptyString ).compareTo( mapFromNull( o.key, emptyString ) ) );
-            if( retValue == 0 ) retValue = signum( mapFromNull( value, emptyString ).compareTo( mapFromNull( o.value, emptyString ) ) );
-
-            //---* Done *------------------------------------------------------
-            return retValue;
-        }   //  compare()
-
-        /**
-         *  {@inheritDoc}
-         */
-        @Override
-        public final String toString() { return format( "%s/%s = %s", group, key, value ); }
-
-        /**
-         *  Retrieves the value and translates it to the desired type.
-         *
-         *  @param  <T> The target type.
-         *  @param  stringConverter The implementation of
-         *      {@link StringConverter}
-         *      that is used to convert the stored value into the target type.
-         *  @return The value; can be {@null}.
-         */
-        public final <T> T value( final StringConverter<? extends T> stringConverter )
-        {
-            final var retValue = requireNonNullArgument( stringConverter, "stringConverter" ).fromString( value() );
-
-            //---* Done *----------------------------------------------------------
-            return retValue;
-        }   //  value()
-    }
-    //  record Entry
-
-        /*-----------*\
-    ====** Constants **========================================================
-        \*-----------*/
-    /**
-     *  The line length for an INI file: {@value}.
-     */
-    public static final int LINE_LENGTH = 75;
-
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
@@ -172,105 +94,7 @@ public sealed interface INIFile
     }   //  create()
 
     /**
-     *  Retrieves the value for the given key from the given group.
-     *
-     *  @param  group   The group.
-     *  @param  key The key for the value.
-     *  @return An instance of
-     *      {@link Optional}
-     *      that holds the retrieved value.
-     */
-    public Optional<String> getValue( final String group, final String key );
-
-    /**
-     *  Retrieves the value for the given key from the given group.
-     *
-     *  @param  group   The group.
-     *  @param  key The key for the value.
-     *  @param  defaultValue    The value that will be returned if no other
-     *      value could be found; can be {@null}.
-     *  @return The value.
-     */
-    public default String getValue( final String group, final String key, final String defaultValue )
-    {
-        final var retValue = getValue( group, key ).orElse( defaultValue );
-
-        //---* Done *----------------------------------------------------------
-        return retValue;
-    }   //  getValue()
-
-    /**
-     *  Retrieves the value for the given key from the given group.
-     *
-     *  @param  <T> The target type.
-     *  @param  group   The group.
-     *  @param  key The key for the value.
-     *  @param  stringConverter The implementation of
-     *      {@link StringConverter}
-     *      that is used to convert the stored value into the target type.
-     *  @return An instance of
-     *      {@link Optional}
-     *      that holds the retrieved value.
-     */
-    public <T> Optional<T> getValue( final String group, final String key, final StringConverter<? extends T> stringConverter );
-
-    /**
-     *  Retrieves the value for the given key from the given group.
-     *
-     *  @param  <T> The target type.
-     *  @param  group   The group.
-     *  @param  key The key for the value.
-     *  @param  stringConverter The implementation of
-     *      {@link StringConverter}
-     *      that is used to convert the stored value into the target type.
-     *  @param  defaultValue    The value that will be returned if no other
-     *      value could be found; can be {@null}.
-     *  @return The value.
-     */
-    public default <T> T getValue( final String group, final String key, final StringConverter<T> stringConverter, final T defaultValue )
-    {
-        final var retValue = getValue( group, key, stringConverter ).orElse( defaultValue );
-
-        //---* Done *----------------------------------------------------------
-        return retValue;
-    }   //  getValue()
-
-    /**
-     *  <p>{@summary Checks whether the INI file contains a group with the
-     *  given name.}</p>
-     *  <p>This method will not throw an exception for an invalid group name;
-     *  instead it returns {@false}.</p>
-     *
-     *  @param  group   The group.
-     *  @return {@true} if there is a group with the given name,
-     *      {@false} otherwise.
-     */
-    @SuppressWarnings( "BooleanMethodIsAlwaysInverted" )
-    public boolean hasGroup( final String group );
-
-    /**
-     *  <p>{@summary Checks whether the INI file contains an entry with the
-     *  given key.}</p>
-     *  <p>This method will not throw an exception for an invalid group name or
-     *  an invalid key; instead it returns {@false}.</p>
-     *
-     *  @param  group   The group.
-     *  @param  key The key.
-     *  @return {@true} if there is an entry with the given key,
-     *      {@false} otherwise.
-     */
-    @SuppressWarnings( "BooleanMethodIsAlwaysInverted" )
-    public boolean hasValue( final String group, final String key );
-
-    /**
-     *  Returns all entries of the INI file.
-     *
-     *  @return The entries.
-     */
-    public Collection<Entry> listEntries();
-
-    /**
-     *  Loads the entries for the INI file.
+     *  <p>{@summary Loads the entries for the INI file.}</p>
      *
      *  @param  entries The entries.
      */
@@ -283,7 +107,7 @@ public sealed interface INIFile
     }   //  loadEntries()
 
     /**
-     *  Loads the entries for the INI file.
+     *  <p>{@summary Loads the entries for the INI file.}</p>
      *
      *  @param  entries The entries.
      */
@@ -293,8 +117,8 @@ public sealed interface INIFile
     }   //  loadEntries()
 
     /**
-     *  Opens the given INI file and reads its contents. If the file does not
-     *  exist yet, a new, empty file will be created.
+     *  <p>{@summary Opens the given INI file and reads its contents. If the
+     *  file does not exist yet, a new, empty file will be created.}</p>
      *
      *  @param  file    The file.
      *  @return The new instance.
@@ -303,19 +127,20 @@ public sealed interface INIFile
     public static INIFile open( final Path file ) throws IOException { return INIFileImpl.open( file ); }
 
     /**
-     *  Re-reads the values.
+     *  <p>{@summary Re-reads the values.}</p>
      *
      *  @throws IOException A problem occurred when reading the file.
      */
     public void refresh() throws IOException;
 
     /**
-     *  Saves the contents of the INI file to the file that was provided to
+     *  <p>{@summary Saves the contents of the INI file to the file that was
+     *  provided to
      *  {@link #create(Path)}
      *  or
-     *  {@link #open(Path)}.
-     *  This method has to be called to persist any changes made to the
-     *  contents of the INI file.
+     *  {@link #open(Path)}.}</p>
+     *  <p>This method has to be called to persist any changes made to the
+     *  contents of the INI file.</p>
      *
      *  @throws IOException  A problem occurred when writing the contents to
      *      the file.
@@ -360,7 +185,8 @@ public sealed interface INIFile
     public void setComment( final String group, final String key, final String comment );
 
     /**
-     *  Stores the given value with the given key to the given group.
+     *  <p>{@summary Stores the given value with the given key to the given
+     *  group.}</p>
      *
      *  @param  group   The group.
      *  @param  key The key.
@@ -369,7 +195,8 @@ public sealed interface INIFile
     public void setValue( final String group, final String key, final String value );
 
     /**
-     *  Stores the given value with the given key to the given group.
+     *  <p>{@summary Stores the given value with the given key to the given
+     *  group.}</p>
      *
      *  @param  <S> The source type for the value.
      *  @param  group   The group.

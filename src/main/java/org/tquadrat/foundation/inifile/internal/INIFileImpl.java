@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2025 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -43,6 +43,8 @@ import static org.tquadrat.foundation.util.StringUtils.breakText;
 import static org.tquadrat.foundation.util.StringUtils.isNotEmptyOrBlank;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.time.Instant;
@@ -60,52 +62,56 @@ import java.util.stream.Stream;
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.inifile.INIFile;
+import org.tquadrat.foundation.inifile.resource.ResourceINIFile;
 import org.tquadrat.foundation.lang.Lazy;
 import org.tquadrat.foundation.lang.StringConverter;
 import org.tquadrat.foundation.util.stringconverter.PathStringConverter;
 
 /**
- *  The implementation for
- *  {@link INIFile}.
+ *  <p>{@summary The implementation for
+ *  {@link INIFile}
+ *  and
+ *  {@link ResourceINIFile}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: INIFileImpl.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: INIFileImpl.java 1323 2026-12-06 23:50:18Z tquadrat $
  *
  *  @UMLGraph.link
  *  @since 0.1.0
  */
-@ClassVersion( sourceVersion = "$Id: INIFileImpl.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: INIFileImpl.java 1323 2026-12-06 23:50:18Z tquadrat $" )
 @API( status = INTERNAL, since = "0.1.0" )
-public final class INIFileImpl implements INIFile
+public final class INIFileImpl implements INIFile, ResourceINIFile
 {
         /*------------*\
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The clock that is used to determine the last update. This is changed
-     *  only for testing purposes, the default is
-     *  {@link Clock#systemDefaultZone()}.
+     *  <p>{@summary The clock that is used to determine the last update.} This
+     *  is changed only for testing purposes, the default is
+     *  {@link Clock#systemDefaultZone()}.</p>
      */
     private Clock m_Clock = Clock.systemDefaultZone();
 
     /**
-     *  The comment for this file.
+     *  <p>{@summary The comment for this file.}</p>
      */
     @SuppressWarnings( "StringBufferField" )
     private final StringBuilder m_Comment = new StringBuilder();
 
     /**
-     *  The reference to file that is used to persist the contents.
+     *  <p>{@summary The reference to file that is used to persist the
+     *  contents.}</p>
      */
     private final Path m_File;
 
     /**
-     *  The groups.
+     *  <p>{@summary The groups.}</p>
      */
     private final Map<String,Group> m_Groups = new LinkedHashMap<>();
 
     /**
-     *  The time when the file was last updated.
+     *  <p>{@summary The time when the file was last updated.}</p>
      */
     private Instant m_LastUpdated;
 
@@ -113,12 +119,14 @@ public final class INIFileImpl implements INIFile
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The format String that is used for the last updated comment.
+     *  <p>{@summary The format String that is used for the last updated
+     *  comment.}</p>
      */
     private static final String LAST_UPDATED_FORMAT;
 
     /**
-     *  The pattern that is used for the last updated comment.
+     *  <p>{@summary The pattern that is used for the last updated
+     *  comment.}</p>
      */
     private static final Pattern LAST_UPDATED_PATTERN;
 
@@ -141,7 +149,7 @@ public final class INIFileImpl implements INIFile
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  <p>{@summary Creates a new instance of {@code INIFileImpl}.}</p>
+     *  <p>{@summary {@constructor}}</p>
      *  <p>The constructor does not check whether the <i>file</i> argument is
      *  {@null}; this has to be done by the factory methods
      *  {@link #create(Path)}
@@ -151,7 +159,7 @@ public final class INIFileImpl implements INIFile
      *
      *  @param  file    The file that holds the contents.
      */
-    private INIFileImpl( final Path file )
+    public INIFileImpl( final Path file )
     {
         m_File = file;
         m_LastUpdated = Instant.now( m_Clock );
@@ -234,7 +242,7 @@ public final class INIFileImpl implements INIFile
      *  @return The new instance.
      *  @throws IOException The file cannot be created.
      */
-    public static final INIFile create( final Path file ) throws IOException
+    public static final INIFileImpl create( final Path file ) throws IOException
     {
         final var retValue = new INIFileImpl( requireNonNullArgument( file, "file" ) );
         retValue.save();
@@ -244,9 +252,9 @@ public final class INIFileImpl implements INIFile
     }   //  create()
 
     /**
-     *  Creates a new instance of
+     *  <p>{@summary Creates a new instance of
      *  {@link Group}
-     *  for the given name.
+     *  for the given name.}</p>
      *
      *  @param  group   The name of the group.
      *  @return The new instance.
@@ -260,7 +268,7 @@ public final class INIFileImpl implements INIFile
     }   //  createGroup()
 
     /**
-     *  Dumps the contents to a String.
+     *  <p>{@summary Dumps the contents to a String.}</p>
      *
      *  @return The contents in a String.
      */
@@ -304,11 +312,35 @@ public final class INIFileImpl implements INIFile
      *  {@inheritDoc}
      */
     @Override
+    public final String getValue( final String group, final String key, final String defaultValue )
+    {
+        final var retValue = getValue( group, key ).orElse( defaultValue );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  getValue()
+
+    /**
+     *  {@inheritDoc}
+     */
+    @Override
     public final <T> Optional<T> getValue( final String group, final String key, final StringConverter<? extends T> stringConverter )
     {
         requireNonNullArgument( stringConverter, "stringConverter" );
         final Optional<T> retValue = getValue( group, key )
             .map( stringConverter::fromString );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  getValue()
+
+    /**
+     *  {@inheritDoc}
+     */
+    @Override
+    public final <T> T getValue( final String group, final String key, final StringConverter<T> stringConverter, final T defaultValue )
+    {
+        final var retValue = getValue( group, key, stringConverter ).orElse( defaultValue );
 
         //---* Done *----------------------------------------------------------
         return retValue;
@@ -340,8 +372,8 @@ public final class INIFileImpl implements INIFile
     }   //  hasValue()
 
     /**
-     *  Join all lines that end with a backslash with the next line on the
-     *  list.
+     *  <p>{@summary Join all lines that end with a backslash with the next
+     *  line on the list.}</p>
      *
      *  @param  lines   The input lines.
      *  @return The output.
@@ -398,14 +430,37 @@ public final class INIFileImpl implements INIFile
     }   //  listEntries()
 
     /**
-     *  Opens the given INI file and reads its contents. If the file does not
-     *  exist yet, a new, empty file will be created.
+     *  {@inheritDoc}
+     */
+    @Override
+    public final Collection<Entry> listEntries( final String group )
+    {
+        final List<Entry> buffer = new ArrayList<>();
+        final var g = m_Groups.get( requireValidArgument( group, "group", Group::checkGroupNameCandidate ) );
+        if( nonNull( g ) )
+        {
+            for( final var key : g.getKeys() )
+            {
+                final var value = g.getValue( key );
+                buffer.add( new Entry( g.getName(), key, value.map( Value::getValue ).orElse( null ) ) );
+            }
+        }
+        buffer.sort( naturalOrder() );
+        final var retValue = List.copyOf( buffer );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  listEntries()
+
+    /**
+     *  <p>{@summary Opens the given INI file and reads its contents. If the
+     *  file does not exist yet, a new, empty file will be created.}</p>
      *
      *  @param  file    The file.
      *  @return The new instance.
      *  @throws IOException A problem occurred when reading the file.
      */
-    public static final INIFile open( final Path file ) throws IOException
+    public static final INIFileImpl open( final Path file ) throws IOException
     {
         final var retValue = new INIFileImpl( file );
         retValue.parse();
@@ -415,7 +470,27 @@ public final class INIFileImpl implements INIFile
     }   //  open()
 
     /**
-     *  Loads the content from the file into memory.
+     *  <p>{@summary Reads the contents of an INI file from the given
+     *  {@link InputStream}.}</p>
+     *
+     *  @param  inputStream The input stream.
+     *  @return The new instance of {@class}.
+     *  @throws IOException A problem occurred when reading the input stream.
+     */
+    public static ResourceINIFile open( final InputStream inputStream ) throws IOException
+    {
+        final var retValue = new INIFileImpl( null );
+        try( final var reader = new InputStreamReader( requireNonNullArgument( inputStream, "inputStream" ) ) )
+        {
+            retValue.parse( reader.readAllLines() );
+        }
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  open()
+
+    /**
+     *  <p>{@summary Loads the content from the file into memory.}</p>
      *
      *  @throws IOException A problem occurred when reading the file.
      */
@@ -429,7 +504,7 @@ public final class INIFileImpl implements INIFile
     }   //  parse()
 
     /**
-     *  Parses the given lines to the INI file contents.
+     *  <p>{@summary Parses the given lines to the INI file contents.}</p>
      *
      *  @param  lines   The joined lines; the list does not contain any
      *      multi-line constructs.
@@ -507,8 +582,9 @@ public final class INIFileImpl implements INIFile
     public final void refresh() throws IOException { parse(); }
 
     /**
-     *  Saves the contents of the INI file to the file that was provided to
-     *  {@link #create(Path)}
+     *  <p>{@summary Saves the contents of the INI file to the file that was
+     *  provided to
+     *  {@link #create(Path)}}</p>
      *  or
      *  {@link #open(Path)}.
      *
@@ -542,7 +618,7 @@ public final class INIFileImpl implements INIFile
     }   //  setClock()
 
     /**
-     * {@inheritDoc}
+     *  {@inheritDoc}
      *
      *  @since 0.4.3
      */
@@ -555,7 +631,7 @@ public final class INIFileImpl implements INIFile
     }   //  setComment()
 
     /**
-     * {@inheritDoc}
+     *  {@inheritDoc}
      *
      *  @since 0.4.3
      */
@@ -568,7 +644,7 @@ public final class INIFileImpl implements INIFile
     }   //  setComment()
 
     /**
-     * {@inheritDoc}
+     *  {@inheritDoc}
      *
      *  @since 0.4.3
      */
@@ -591,7 +667,7 @@ public final class INIFileImpl implements INIFile
     }   //  setValue()
 
     /**
-     *  Splits a comment to the proper line length.
+     *  <p>{@summary Splits a comment to the proper line length.}</p>
      *
      *  @param  comment The comment to split.
      *  @return The lines for the comment.

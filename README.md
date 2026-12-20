@@ -8,8 +8,8 @@ An API for the access to Windows-style configuratin files (*INI-Files*).
     <dependency>
       <groupId>org.tquadrat.library</groupId>
       <artifactId>org.tquadrat.foundation.inifile</artifactId>
-      <version>0.25.16</version>
+      <version>0.25.17</version>
     </dependency>
     ```
 ---  
-Last updated: 2026-12-17T10:19:17.641434844+01:00[Europe/Berlin]
+Last updated: 2026-12-20T13:51:07.549245512+01:00[Europe/Berlin]

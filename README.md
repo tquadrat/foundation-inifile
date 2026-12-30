@@ -12,4 +12,4 @@ An API for the access to Windows-style configuratin files (*INI-Files*).
     </dependency>
     ```
 ---  
-Last updated: 2026-12-26T17:36:49.653609315+01:00[Europe/Berlin]
+Last updated: 2026-12-30T20:05:44.330414852+01:00[Europe/Berlin]
